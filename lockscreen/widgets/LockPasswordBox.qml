@@ -82,7 +82,7 @@ ColumnLayout {
                 font.family: ThemeFonts.symbols
                 font.pointSize: 16
 
-                color: passwordBox.enabled ? ThemeColors.rose : ThemeColors.subtle
+                color: passwordBox.enabled ? ThemeColors.getWallpaperContrastColor() : ThemeColors.subtle
 
                 ListView.onRemove: removeAnim.start()
                 ListView.onAdd: addAnim.start()

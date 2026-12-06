@@ -10,6 +10,6 @@ Text {
     font.pointSize: 11
     font.family: ThemeFonts.font
 
-    color: passwordBox.passwordCharsGreaterThanZero ? ThemeColors.rose : "transparent"
+    color: passwordBox.passwordCharsGreaterThanZero ? ThemeColors.getWallpaperContrastColor() : "transparent"
     horizontalAlignment: Text.AlignHCenter
 }

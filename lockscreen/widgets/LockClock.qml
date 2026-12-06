@@ -8,7 +8,7 @@ Text {
     font.pointSize: 48
     font.family: ThemeFonts.font
 
-    color: ThemeColors.rose
+    color: ThemeColors.getWallpaperContrastColor()
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter
 }
