@@ -2,11 +2,13 @@ pragma Singleton
 
 import Quickshell
 import QtQuick
+import qs.services
 
 Singleton {
     // Define Rosepine Colors:
     readonly property color base: "#191714"
     readonly property color surface: "#1f1d2e"
+    readonly property color surfaceTransparent: "#1f1d2eff"
     readonly property color overlay: "#26233a"
     readonly property color muted: "#6e6a86"
     readonly property color subtle: "#908caa"
@@ -20,4 +22,16 @@ Singleton {
     readonly property color highlightLow: "#21202e"
     readonly property color highlightMed: "#403d52"
     readonly property color highlightHigh: "#524f67"
+
+    function getWallpaperContrastColor() :color {
+        if (Wallpaper.labelIsLight) {
+            return iris
+        } else {
+            return rose
+        }
+    }
+
+    function getTransparent(baseColor:color, transparency:double):color {
+        return Qt.hsla(baseColor.hslHue, baseColor.hslSaturation, baseColor.hslLightness, transparency)
+    }
 }

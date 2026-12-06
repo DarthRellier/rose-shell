@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
@@ -28,6 +30,13 @@ PanelWindow {
         }
     }
 
+    BackgroundEffect.blurRegion: Region {
+        item: contentRect
+        radius: contentRect.radius
+    }
+
+    WlrLayershell.namespace: "quickshell-popup"
+
     // Content
     Rectangle {
         id: contentRect
@@ -36,7 +45,7 @@ PanelWindow {
         implicitWidth: ThemeMetrics.osdPopupWidth
         radius: ThemeMetrics.osdPopupHeight / 2
 
-        color: ThemeColors.overlay
+        color: ThemeColors.getTransparent(ThemeColors.overlay, 0.8)
 
         border.width: ThemeMetrics.generalBorder
         border.color: ThemeColors.highlightMed

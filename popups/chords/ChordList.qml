@@ -32,7 +32,7 @@ Item {
             Component.onCompleted: {
                 if (this.WlrLayershell != null) {
                     this.WlrLayershell.layer = WlrLayer.Overlay;
-                    this.WlrLayershell.keyboardFocus = WlrKeyboardFocus.Exclusive
+                    this.WlrLayershell.keyboardFocus = WlrKeyboardFocus.Exclusive;
                 }
             }
 
@@ -41,12 +41,20 @@ Item {
 
             color: "transparent"
 
+            BackgroundEffect.blurRegion: Region {
+                item: contentRect
+                radius: contentRect.radius
+            }
+
+            WlrLayershell.namespace: "quickshell-popup"
+
             Rectangle {
+                id: contentRect
                 width: parent.width - ThemeMetrics.chordListPadding
                 height: parent.height - ThemeMetrics.chordListPadding / 2
                 anchors.rightMargin: ThemeMetrics.chordListPadding
 
-                color: ThemeColors.surface
+                color: ThemeColors.getTransparent(ThemeColors.surface, 0.8)
                 radius: panel.width / 16
 
                 border {

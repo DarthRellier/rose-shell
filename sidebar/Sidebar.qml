@@ -25,12 +25,18 @@ PanelWindow {
     implicitWidth: ThemeMetrics.fullSidebarWidth
     exclusiveZone: ThemeMetrics.fullSidebarWidth - ThemeMetrics.sidebarCurveSize
 
+    BackgroundEffect.blurRegion: Region {
+        width: ThemeMetrics.fullSidebarWidth - ThemeMetrics.sidebarCurveSize
+        height: root.height
+
+    }
+
     color: "transparent"
     Shape {
         id: backgroundShape
         ShapePath {
             strokeWidth: 0
-            fillColor: ThemeColors.surface
+            fillColor: ThemeColors.getTransparent(ThemeColors.surface, 0.4)
             startX: 0
             startY: 0
             PathLine {
@@ -68,7 +74,7 @@ PanelWindow {
         anchors.horizontalCenterOffset: -10
         anchors.topMargin: 20
 
-        IdleInhibitButton  {
+        IdleInhibitButton {
             inhibitWindow: root
         }
         WorkspaceIndicator {}

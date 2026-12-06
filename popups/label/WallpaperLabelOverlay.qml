@@ -41,7 +41,7 @@ PanelWindow {
         Timer {
             id: doubleClickTimer
             interval: 300
-            onTriggered: Quickshell.execDetached(["xdg-open", "https://parks.wa.gov"]);
+            onTriggered: Quickshell.execDetached(["xdg-open", "https://artvee.com"]);
         }
     }
 

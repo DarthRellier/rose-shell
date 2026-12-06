@@ -7,8 +7,8 @@ import QtQuick.Controls
 Button {
     id: button
 
-    property color pressedBg: ThemeColors.highlightMed
-    property color normalBg: ThemeColors.overlay
+    property color pressedBg: ThemeColors.getTransparent(ThemeColors.highlightMed, 0.5)
+    property color normalBg: ThemeColors.getTransparent(ThemeColors.overlay, 0.5)
     property color pressedFg: ThemeColors.text
     property color normalFg: ThemeColors.text
 
